@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Uncle's Wedding</title>
+
+  <!-- Fonts (preserved from Stitch AI) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-error": "#ffffff",
+            "surface-container-low": "#fdf1f2",
+            "on-primary-fixed-variant": "#6e3545",
+            "inverse-on-surface": "#faeeef",
+            "outline-variant": "#d6c1c5",
+            "surface-container": "#f8ebec",
+            "surface-variant": "#ece0e1",
+            "on-secondary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#524346",
+            "secondary": "#7f553c",
+            "outline": "#847376",
+            "on-error-container": "#93000a",
+            "on-secondary-container": "#795038",
+            "on-tertiary": "#ffffff",
+            "primary": "#894c5c",
+            "on-background": "#201a1b",
+            "surface-container-high": "#f2e5e6",
+            "surface": "#fff8f7",
+            "on-tertiary-container": "#5e4900",
+            "secondary-container": "#fec6a7",
+            "on-tertiary-fixed-variant": "#584400",
+            "tertiary-fixed": "#ffe08f",
+            "inverse-primary": "#ffb1c3",
+            "secondary-fixed": "#ffdbc9",
+            "tertiary-fixed-dim": "#eec13c",
+            "surface-container-highest": "#ece0e1",
+            "tertiary": "#755b00",
+            "primary-container": "#f4a7b9",
+            "background": "#fff8f7",
+            "surface-tint": "#894c5c",
+            "primary-fixed-dim": "#ffb1c3",
+            "on-secondary-fixed-variant": "#643e27",
+            "surface-dim": "#e3d7d8",
+            "primary-fixed": "#ffd9e0",
+            "surface-bright": "#fff8f7",
+            "inverse-surface": "#362f30",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#241a00",
+            "on-primary": "#ffffff",
+            "on-surface": "#201a1b",
+            "secondary-fixed-dim": "#f2bb9d",
+            "on-primary-container": "#733949",
+            "on-primary-fixed": "#380a1a",
+            "on-secondary-fixed": "#301403",
+            "tertiary-container": "#e2b731"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            unit: "8px",
+            gutter: "24px",
+            "margin-mobile": "20px",
+            "margin-desktop": "64px",
+            "container-max": "1200px",
+            "section-gap": "120px"
+          },
+          fontFamily: {
+            "headline-md": ["Playfair Display"],
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"],
+            "body-lg": ["Inter"],
+            "headline-md-mobile": ["Playfair Display"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Playfair Display"],
+            "title-lg": ["Playfair Display"],
+            script: ["Great Vibes"]
+          },
+          fontSize: {
+            "headline-md": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "display-lg-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "headline-md-mobile": ["28px", { lineHeight: "36px", fontWeight: "600" }],
+            "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "600" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "title-lg": ["24px", { lineHeight: "32px", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style/global.css"/>
+  <link rel="stylesheet" href="style/page1-cake.css"/>
+  <link rel="stylesheet" href="style/page2-puzzle.css"/>
+  <link rel="stylesheet" href="style/page3-message.css"/>
+  <link rel="stylesheet" href="style/page4-gallery.css"/>
+</head>
+<body class="bg-surface font-body-md text-on-surface overflow-hidden">
+  <div id="curtain-left"></div>
+  <div id="curtain-right"></div>
+  <div class="fixed inset-0 pointer-events-none" id="petal-container"></div>
+
+  <header class="fixed top-0 w-full z-50 flex justify-center items-center px-margin-mobile py-4 bg-transparent">
+    <h1 class="font-headline-md-mobile text-headline-md-mobile text-primary tracking-tight">Our Story</h1>
+    <div class="absolute left-margin-mobile">
+      <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+    </div>
+  </header>
+
+  <!-- PAGE 1: Cake -->
+  <section id="page-cake" class="page scene active">
+    <div class="relative w-full max-w-md mx-auto text-center px-margin-mobile">
+      <div class="relative transition-transform duration-300 ease-out" id="cake-container">
+        <img alt="Elegant ivory and blush wedding cake" class="w-full h-auto drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0_6xWwsrhMQuhF2Po1FfAshJWdFFKVrfLjW5xj5dp8MCswNYqwDtCcDBRXxdL2ME713ZMrI8EfRKkf1jjtXmpAI4b6S-O6dQ3IAbKPWv7wkRaaL_B-gceoFQLzkwXmLhUUbKXrHSdITJihr2Jkp75P0_0N5L1k9VSnRgdu-9wVvn5-iTU5r-vm1Td2Yd8OFLqWtx8G_vZ9gBVPZFAvlwNPnpWk_eObLU1rzfp4VhKYSoWfK2MaDmiEsymjgIZxx6yIIfgLB7i1aU"/>
+        <div class="absolute top-[12%] left-[42%] w-8 h-12 flex flex-col items-center justify-end flame-container" onclick="extinguish(this)">
+          <div class="flame-svg">
+            <div class="flame-glow"></div>
+          </div>
+        </div>
+        <div class="absolute top-[12%] left-[54%] w-8 h-12 flex flex-col items-center justify-end flame-container" onclick="extinguish(this)">
+          <div class="flame-svg">
+            <div class="flame-glow" style="animation-delay: -1.2s;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-gutter transition-opacity duration-1000" id="cake-message">
+        <p class="font-title-lg text-primary italic">"Make a wish, Uncle..."</p>
+      </div>
+      <div class="mt-gutter hidden" id="final-message">
+        <p class="font-headline-md text-secondary animate-bounce">Let the celebration begin...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: Puzzle -->
+  <section id="page-puzzle" class="page scene hidden">
+    <div class="flex flex-col items-center gap-6 px-margin-mobile">
+      <div class="text-center">
+        <h2 class="font-headline-md text-primary mb-2">The Missing Piece</h2>
+        <div class="flex gap-4 justify-center font-label-sm text-outline mb-4">
+          <span>MOVES: <span id="move-count">0</span></span>
+          <span>TIME: <span id="timer">00:00</span></span>
+        </div>
+      </div>
+      <div class="puzzle-grid" id="puzzle-board"></div>
+      <div class="flex gap-4">
+        <button class="px-6 py-2 rounded-full border border-secondary text-secondary font-label-sm hover:bg-secondary-fixed transition-colors" onclick="hint()">HINT</button>
+        <button class="px-6 py-2 rounded-full bg-primary text-on-primary font-label-sm hover:opacity-80 transition-opacity" onclick="shufflePuzzle()">RESTART</button>
+      </div>
+      <div class="hidden text-center scale-0 transition-transform duration-500" id="puzzle-win">
+        <p class="font-title-lg text-primary mb-2">You figured him out! 🎉</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: Message -->
+  <section id="page-message" class="page scene hidden">
+    <div class="max-w-md w-full px-margin-mobile">
+      <div class="bg-surface-container-lowest border-2 border-secondary/20 rounded-xl p-8 shadow-2xl relative overflow-hidden ring-1 ring-tertiary/30">
+        <div class="absolute inset-2 border border-tertiary-fixed-dim/40 rounded-lg pointer-events-none"></div>
+        <div class="flex justify-center mb-8">
+          <img alt="Wax Seal" class="w-16 h-20 drop-shadow-md" src="https://lh3.googleusercontent.com/aida/AP1WRLvZr9GTCH8jkY7dlfSkQwnQaWOGR6CSR6NE0IMqXpoWK1oktatP_6D6nJje-xCSrK0S_EbYds-68YnYIq-cEPZloJ2bt2kToZoU1EUAULElV8xvygyGmwk5-nl-6Iq720yFrudV_qummd3C7ogwgsHjl_sHPESgSC2woP2_t72VEsm73ull6E7ki5xXi-fNzSxnzmp_Qojgfiqsi8KP7sA_lqvMUpNuZX-_skwRLd0c7MNGMSnWnRG53qI"/>
+        </div>
+        <div class="font-script text-3xl text-primary leading-relaxed text-center min-h-[220px] typewriter-cursor" id="message-text">Dear Uncle, on this beautiful day I want you to know how much your love and guidance have meant to us. Watching you find your perfect match is a joy we all share. May your journey together be as sweet as this cake and as enduring as our family bond.</div>
+        <div class="mt-12 flex flex-col items-center opacity-0 transition-opacity duration-1000" id="cta-container">
+          <button class="group flex flex-col items-center gap-2" onclick="transitionToPage('page-gallery')">
+            <span class="material-symbols-outlined text-4xl text-primary animate-pulse" style="font-variation-settings: 'FILL' 1;">favorite</span>
+            <span class="font-label-sm text-primary tracking-widest group-hover:underline">SEE OUR LOVE STORY →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: Gallery -->
+  <section id="page-gallery" class="page scene hidden">
+    <div class="absolute inset-0 z-0 overflow-hidden bg-black">
+      <div class="w-full h-full relative" id="slideshow-container"></div>
+      <div class="absolute inset-0 bg-black/40 pointer-events-none"></div>
+    </div>
+    <div class="relative z-10 text-center text-white px-margin-mobile">
+      <h2 class="font-display-lg text-white drop-shadow-lg mb-4">Their Love Story</h2>
+      <p class="font-title-lg text-secondary-fixed drop-shadow-md italic">Forever &amp; Always</p>
+      <div class="flex justify-center gap-4 mt-8">
+        <div class="h-1 w-24 bg-white/30 rounded-full overflow-hidden">
+          <div class="h-full bg-primary-container w-0" id="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+    <nav class="absolute bottom-24 w-full flex justify-between px-margin-desktop items-center z-20">
+      <button class="p-4 rounded-full bg-white/10 backdrop-blur-md text-white hover:bg-white/20 transition-all" onclick="prevSlide()">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div class="flex gap-2" id="dot-indicators"></div>
+      <button class="p-4 rounded-full bg-white/10 backdrop-blur-md text-white hover:bg-white/20 transition-all" onclick="nextSlide()">
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+    </nav>
+    <footer class="absolute bottom-8 left-0 w-full p-4 text-center z-40">
+      <p class="font-label-sm text-white/80">With Love • 2024</p>
+    </footer>
+  </section>
+
+  <nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/80 backdrop-blur-md shadow-[0_-4px_20px_0_rgba(137,76,92,0.1)] rounded-t-xl transition-transform duration-500" id="mobile-nav">
+    <div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 transition-all duration-200" id="nav-cake" onclick="transitionToPage('page-cake')">
+      <span class="material-symbols-outlined">cake</span>
+    </div>
+    <div class="flex flex-col items-center justify-center text-outline p-3 hover:scale-110 transition-transform duration-300" id="nav-game" onclick="transitionToPage('page-puzzle')">
+      <span class="material-symbols-outlined">extension</span>
+    </div>
+    <div class="flex flex-col items-center justify-center text-outline p-3 hover:scale-110 transition-transform duration-300" id="nav-message" onclick="transitionToPage('page-message')">
+      <span class="material-symbols-outlined">mail</span>
+    </div>
+    <div class="flex flex-col items-center justify-center text-outline p-3 hover:scale-110 transition-transform duration-300" id="nav-gallery" onclick="transitionToPage('page-gallery')">
+      <span class="material-symbols-outlined">photo_library</span>
+    </div>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="scripts/api.js"></script>
+  <script src="scripts/main.js"></script>
+  <script src="scripts/page1-candle.js"></script>
+  <script src="scripts/page2-puzzle.js"></script>
+  <script src="scripts/page3-message.js"></script>
+  <script src="scripts/page4-gallery.js"></script>
+</body>
+</html>

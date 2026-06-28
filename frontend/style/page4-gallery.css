@@ -1,0 +1,8 @@
+.ken-burns {
+  animation: kenburns 10s ease-in-out infinite alternate;
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.15) translate(-2%, -2%); }
+}

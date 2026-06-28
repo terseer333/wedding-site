@@ -1,0 +1,29 @@
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 320px;
+  height: 320px;
+  background: #d6c1c5;
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(123, 45, 62, 0.2);
+}
+
+.puzzle-tile {
+  width: 100px;
+  height: 100px;
+  background-size: 300px 300px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 0.2s, background-position 0.2s;
+}
+
+.puzzle-tile:hover {
+  filter: brightness(1.1);
+}
+
+.puzzle-tile.empty {
+  background: #ece0e1 !important;
+  cursor: default;
+}

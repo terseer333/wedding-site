@@ -1,0 +1,100 @@
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+body {
+  background-color: #fff8f7;
+  overflow-x: hidden;
+  margin: 0;
+  cursor: default;
+}
+
+.scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease-in-out;
+  z-index: 1;
+}
+
+.scene.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+#curtain-left,
+#curtain-right {
+  position: fixed;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-color: #894c5c;
+  z-index: 100;
+  transition: transform 1s cubic-bezier(0.7, 0, 0.3, 1);
+  pointer-events: none;
+}
+
+#curtain-left {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+#curtain-right {
+  right: 0;
+  transform: translateX(100%);
+}
+
+.curtain-active #curtain-left {
+  transform: translateX(0);
+}
+
+.curtain-active #curtain-right {
+  transform: translateX(0);
+}
+
+.petal {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.page { width: 100%; min-height: 100vh; }
+.page.hidden { display: none; opacity: 0; }
+.page.active { display: flex; opacity: 1; }
+.page-enter { animation: fadeIn 0.6s ease forwards; }
+.page-exit { animation: fadeOut 0.4s ease forwards; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
